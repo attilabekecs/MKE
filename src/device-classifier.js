@@ -1,10 +1,10 @@
 const ACCESSORY_PATTERN = /\b(case|cover|silicone|tok|fólia|folia|screen protector|charger|töltő|tolto|cable|kábel|kabel|adapter|headphone|earphone|airpods|watch)\b/i;
 
 const SERIES_LABELS = {
-  S: "Samsung Galaxy S széria",
-  J: "Samsung Galaxy J széria",
-  A: "Samsung Galaxy A széria",
-  XCOVER: "Samsung Galaxy XCover széria",
+  S: "Galaxy S",
+  J: "Galaxy J",
+  A: "Galaxy A",
+  XCOVER: "Galaxy XCover",
 };
 
 export function normalizeText(value) {
@@ -46,7 +46,7 @@ export function extractAppleModel(productName) {
     .trim();
 
   if (!withoutVariant || ACCESSORY_PATTERN.test(withoutVariant)) return null;
-  return `Apple iPhone ${titleCaseAppleModel(withoutVariant)}`;
+  return `iPhone ${titleCaseAppleModel(withoutVariant)}`;
 }
 
 export function classifySamsung(productName) {
@@ -61,7 +61,7 @@ export function classifySamsung(productName) {
   const directModel = name.match(/\bsamsung\s+([SJA])\s*\d/i);
   if (directModel) return SERIES_LABELS[directModel[1].toUpperCase()];
 
-  return "Samsung – egyéb";
+  return "Galaxy – egyéb";
 }
 
 export function classifyDevice(productName) {
@@ -87,16 +87,34 @@ export function canonicalizeProductName(productName) {
   const deviceCategory = classifyDevice(normalized);
   if (deviceCategory) return deviceCategory;
 
+  const iPadMatch = normalized.match(
+    /^Apple\s+iPad(?:\s+(Pro|Air|Mini))?(?:\s+(\d+(?:\.\d+)?)")?\s+(\d+)(?:st|nd|rd|th)\s+Gen\b/i,
+  );
+  if (iPadMatch) {
+    const [, family, size, generation] = iPadMatch;
+    if (/^Pro$/i.test(family ?? "")) return `iPad Pro ${size} ${generation}`;
+    if (family) return `iPad ${titleCaseAppleModel(family)} ${generation}`;
+    return `iPad ${generation}`;
+  }
+
+  const watchMatch = normalized.match(/^Apple\s+Watch\s+(Series\s+\d+|SE)(?:\s+(\d+)mm)?/i);
+  if (watchMatch) {
+    const model = titleCaseAppleModel(watchMatch[1]);
+    const size = watchMatch[2] ? ` ${watchMatch[2]}mm` : "";
+    return `Watch ${model}${size}`;
+  }
+
   let category = normalized.replace(/\s+\d+(?:\.\d+)?\s*(?:GB|TB|MB)\b.*$/i, "").trim();
   if (ACCESSORY_PATTERN.test(category) && /\s+-\s+/.test(category)) {
     category = category.replace(/\s+-\s+[^-]+$/, "").trim();
   }
 
+  category = category.replace(/^Apple\s+/i, "");
   return category || normalized;
 }
 
 function appleSortKey(label) {
-  const model = label.replace(/^Apple iPhone\s+/i, "");
+  const model = label.replace(/^iPhone\s+/i, "");
   const firstNumber = Number.parseInt(model, 10);
   if (Number.isFinite(firstNumber)) return 1000 - firstNumber;
 
@@ -106,8 +124,8 @@ function appleSortKey(label) {
 }
 
 export function categoryComparator(a, b) {
-  const aApple = a.category.startsWith("Apple iPhone");
-  const bApple = b.category.startsWith("Apple iPhone");
+  const aApple = a.category.startsWith("iPhone");
+  const bApple = b.category.startsWith("iPhone");
   if (aApple && bApple) {
     return appleSortKey(a.category) - appleSortKey(b.category) || a.category.localeCompare(b.category, "hu");
   }
@@ -115,11 +133,11 @@ export function categoryComparator(a, b) {
   if (bApple) return 1;
 
   const order = [
-    "Samsung Galaxy S széria",
-    "Samsung Galaxy J széria",
-    "Samsung Galaxy A széria",
-    "Samsung Galaxy XCover széria",
-    "Samsung – egyéb",
+    "Galaxy S",
+    "Galaxy J",
+    "Galaxy A",
+    "Galaxy XCover",
+    "Galaxy – egyéb",
     "Huawei",
     "Xiaomi",
   ];

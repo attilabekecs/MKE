@@ -8,7 +8,7 @@ function makeWorkbookSheets() {
     ["1", "Mobiles", "Apple iPhone X 64GB", 2],
     ["2", "Mobiles", "Apple iPhone X 256GB", 3],
     ["3", "Mobiles", "Samsung Galaxy J5 (2017) J530F", 4],
-    ["4", "Tablets", "Apple iPad Air 64GB", 7],
+    ["4", "Tablets", "Apple iPad Air 10.9\" 4th Gen (2020) 64GB WiFi", 7],
   ];
   return [
     { sheet: "Mobile devices", data: rows },
@@ -41,11 +41,11 @@ test("minden munkalap termékeit kategóriánként összeadja", async () => {
   const fileResult = parseWorkbookSheets("minta.xlsx", makeWorkbookSheets());
   const result = combineFileResults([fileResult]);
   assert.equal(result.totalProducts, 26);
-  assert.equal(result.summary.find((item) => item.category === "Apple iPhone X")?.count, 5);
-  assert.equal(result.summary.find((item) => item.category === "Samsung Galaxy J széria")?.count, 4);
-  assert.equal(result.summary.find((item) => item.category === "Apple iPad Air")?.count, 7);
+  assert.equal(result.summary.find((item) => item.category === "iPhone X")?.count, 5);
+  assert.equal(result.summary.find((item) => item.category === "Galaxy J")?.count, 4);
+  assert.equal(result.summary.find((item) => item.category === "iPad Air 4")?.count, 7);
   assert.equal(result.summary.find((item) => item.category === "Microsoft Xbox One S")?.count, 2);
-  assert.equal(result.summary.find((item) => item.category === "Apple AirPods 4")?.count, 3);
-  assert.equal(result.summary.find((item) => item.category === "Apple Watch Series 6 40mm GPS Aluminum case")?.count, 4);
-  assert.equal(result.summary.find((item) => item.category === "Apple iPhone SE (2022) - Silicone Case")?.count, 1);
+  assert.equal(result.summary.find((item) => item.category === "AirPods 4")?.count, 3);
+  assert.equal(result.summary.find((item) => item.category === "Watch Series 6 40mm")?.count, 4);
+  assert.equal(result.summary.find((item) => item.category === "iPhone SE (2022) - Silicone Case")?.count, 1);
 });
