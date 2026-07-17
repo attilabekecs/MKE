@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Több Excel-fájlban található mobilkészülékek gyors és biztonságos összesítése."
+    />
+    <meta name="theme-color" content="#f5f2eb" />
+    <title>MKE · Készülékösszesítő</title>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="#" aria-label="MKE kezdőlap">
+          <span class="brand-mark" aria-hidden="true">M</span>
+          <span>MKE</span>
+        </a>
+        <p class="privacy-note">
+          <span class="privacy-dot" aria-hidden="true"></span>
+          A fájlok a böngészőben maradnak
+        </p>
+      </header>
+
+      <main>
+        <section class="hero" aria-labelledby="page-title">
+          <p class="eyebrow">Készülékösszesítő</p>
+          <h1 id="page-title">Excelből tiszta,<br /><em>átlátható készlet.</em></h1>
+          <p class="hero-copy">
+            Tölts fel egyszerre több rendelési Excel-fájlt. Az MKE felismeri a
+            mobilokat, összevonja a darabszámokat, és márkánként vagy
+            készülékcsaládonként rendszerezi őket.
+          </p>
+        </section>
+
+        <section class="workspace" aria-label="Excel-fájlok feldolgozása">
+          <div class="upload-panel">
+            <div
+              id="drop-zone"
+              class="drop-zone"
+              role="button"
+              tabindex="0"
+              aria-controls="file-input"
+              aria-describedby="upload-help"
+            >
+              <input
+                id="file-input"
+                type="file"
+                accept=".xlsx"
+                multiple
+                hidden
+              />
+              <span class="upload-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14v4.5A1.5 1.5 0 006.5 20h11a1.5 1.5 0 001.5-1.5V14" />
+                </svg>
+              </span>
+              <h2>Húzd ide az Excel-fájlokat</h2>
+              <p id="upload-help">vagy válaszd ki őket a számítógépedről</p>
+              <span class="select-button">Fájlok kiválasztása</span>
+              <small>.XLSX · egyszerre több fájl is lehet</small>
+            </div>
+
+            <div id="file-list-section" class="file-list-section" hidden>
+              <div class="section-heading">
+                <div>
+                  <p class="section-kicker">Feldolgozásra vár</p>
+                  <h2 id="file-count-title">Kiválasztott fájlok</h2>
+                </div>
+                <button id="clear-button" class="text-button" type="button">Törlés</button>
+              </div>
+              <ul id="file-list" class="file-list" aria-live="polite"></ul>
+              <button id="process-button" class="primary-button" type="button">
+                <span>Összesítés indítása</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+
+            <div id="error-message" class="message error-message" role="alert" hidden></div>
+          </div>
+
+          <div id="results" class="results" aria-live="polite" hidden>
+            <div class="results-header">
+              <div>
+                <p class="section-kicker">Elkészült</p>
+                <h2>Összesített készlet</h2>
+              </div>
+              <button id="download-button" class="secondary-button" type="button">
+                CSV letöltése
+              </button>
+            </div>
+
+            <div class="metrics" aria-label="Összesítés fő adatai">
+              <article class="metric-card metric-card-accent">
+                <span>Összes készülék</span>
+                <strong id="total-devices">0</strong>
+              </article>
+              <article class="metric-card">
+                <span>Kategória</span>
+                <strong id="total-categories">0</strong>
+              </article>
+              <article class="metric-card">
+                <span>Feldolgozott fájl</span>
+                <strong id="total-files">0</strong>
+              </article>
+            </div>
+
+            <div class="table-card">
+              <div class="table-title-row">
+                <h3>Készülékek kategóriánként</h3>
+                <span id="result-caption"></span>
+              </div>
+              <div class="table-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">Kategória</th>
+                      <th scope="col">Megoszlás</th>
+                      <th scope="col" class="numeric">Darab</th>
+                    </tr>
+                  </thead>
+                  <tbody id="results-body"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <details id="processing-details" class="processing-details">
+              <summary>Feldolgozás részletei</summary>
+              <div id="details-content"></div>
+            </details>
+          </div>
+        </section>
+
+        <section class="rules" aria-labelledby="rules-title">
+          <div>
+            <p class="eyebrow">Beépített logika</p>
+            <h2 id="rules-title">Úgy csoportosít, ahogy a készletet nézed.</h2>
+          </div>
+          <div class="rule-grid">
+            <article>
+              <span class="rule-number">01</span>
+              <h3>Apple</h3>
+              <p>Modellenként külön: iPhone X, XR, 11 Pro, 13 Mini és a többi változat.</p>
+            </article>
+            <article>
+              <span class="rule-number">02</span>
+              <h3>Samsung</h3>
+              <p>Külön S, J, A és XCover széria, plusz egy biztonsági „egyéb” csoport.</p>
+            </article>
+            <article>
+              <span class="rule-number">03</span>
+              <h3>Huawei & Xiaomi</h3>
+              <p>Márkánként egyben; a Redmi és POCO modellek a Xiaomihoz kerülnek.</p>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <span>MKE</span>
+        <span>Készülékadatok, egyszerűen.</span>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
