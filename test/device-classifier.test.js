@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { classifyDevice, extractAppleModel } from "../src/device-classifier.js";
+import { canonicalizeProductName, classifyDevice, extractAppleModel } from "../src/device-classifier.js";
 
 test("az Apple modelleket tárhely és szín nélkül különíti el", () => {
   assert.equal(extractAppleModel("Apple iPhone X 256GB"), "Apple iPhone X");
@@ -26,4 +26,20 @@ test("a Huawei és Xiaomi almárkák egy-egy közös csoportot kapnak", () => {
 test("a tartozékokat nem számolja készüléknek", () => {
   assert.equal(classifyDevice("Apple iPhone 15 Silicone Case"), null);
   assert.equal(classifyDevice("Samsung Galaxy S23 screen protector"), null);
+});
+
+test("a nem mobil termékekből egységes terméknevet készít", () => {
+  assert.equal(
+    canonicalizeProductName('Apple iPad Air 10.9" 4th Gen (2020) 64GB WiFi'),
+    'Apple iPad Air 10.9" 4th Gen (2020)',
+  );
+  assert.equal(canonicalizeProductName("Microsoft Xbox One S 500GB 1681"), "Microsoft Xbox One S");
+  assert.equal(
+    canonicalizeProductName("Apple iPhone SE (2022) - Silicone Case - Midnight"),
+    "Apple iPhone SE (2022) - Silicone Case",
+  );
+  assert.equal(
+    canonicalizeProductName("Apple iPad Pro 11&quot; 4th Gen (2022) 256GB WiFi"),
+    'Apple iPad Pro 11" 4th Gen (2022)',
+  );
 });

@@ -9,6 +9,11 @@ const SERIES_LABELS = {
 
 export function normalizeText(value) {
   return String(value ?? "")
+    .replace(/&quot;/gi, '"')
+    .replace(/&apos;/gi, "'")
+    .replace(/&amp;/gi, "&")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
     .replace(/[\u2010-\u2015]/g, "-")
     .replace(/\s+/g, " ")
     .trim();
@@ -73,6 +78,21 @@ export function classifyDevice(productName) {
   if (/\b(xiaomi|redmi|poco)\b/i.test(name)) return "Xiaomi";
 
   return null;
+}
+
+export function canonicalizeProductName(productName) {
+  const normalized = normalizeText(productName);
+  if (!normalized) return null;
+
+  const deviceCategory = classifyDevice(normalized);
+  if (deviceCategory) return deviceCategory;
+
+  let category = normalized.replace(/\s+\d+(?:\.\d+)?\s*(?:GB|TB|MB)\b.*$/i, "").trim();
+  if (ACCESSORY_PATTERN.test(category) && /\s+-\s+/.test(category)) {
+    category = category.replace(/\s+-\s+[^-]+$/, "").trim();
+  }
+
+  return category || normalized;
 }
 
 function appleSortKey(label) {

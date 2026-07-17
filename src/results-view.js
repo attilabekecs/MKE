@@ -17,10 +17,10 @@ export function createCsv(summary) {
 
 export function renderResults(result, elements) {
   const sorted = sortSummary(result.summary);
-  elements.totalDevices.textContent = numberFormatter.format(result.totalDevices);
+  elements.totalProducts.textContent = numberFormatter.format(result.totalProducts);
   elements.totalCategories.textContent = numberFormatter.format(sorted.length);
   elements.totalFiles.textContent = numberFormatter.format(result.fileResults.length);
-  elements.resultCaption.textContent = `${numberFormatter.format(result.totalDevices)} készülék`;
+  elements.resultCaption.textContent = `${numberFormatter.format(result.totalProducts)} termék`;
   elements.resultsBody.replaceChildren();
 
   const maxCount = Math.max(...sorted.map((item) => item.count), 1);
@@ -45,8 +45,8 @@ export function renderResults(result, elements) {
   const list = document.createElement("ul");
   for (const file of result.fileResults) {
     const item = document.createElement("li");
-    const deviceCount = file.entries.reduce((total, entry) => total + entry.count, 0);
-    item.textContent = `${file.fileName}: ${numberFormatter.format(deviceCount)} készülék, ${numberFormatter.format(file.ignoredRows)} nem besorolt sor`;
+    const productCount = file.entries.reduce((total, entry) => total + entry.count, 0);
+    item.textContent = `${file.fileName}: ${numberFormatter.format(productCount)} termék, ${numberFormatter.format(file.ignoredRows)} nem besorolt sor`;
     list.append(item);
   }
   elements.detailsContent.append(list);

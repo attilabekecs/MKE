@@ -1,5 +1,6 @@
 import "./styles.css";
 import { summarizeFiles } from "./excel-reader.js";
+import { downloadExcel } from "./excel-exporter.js";
 import { createCsv, renderResults } from "./results-view.js";
 
 const elements = {
@@ -13,13 +14,14 @@ const elements = {
   errorMessage: document.querySelector("#error-message"),
   results: document.querySelector("#results"),
   resultsBody: document.querySelector("#results-body"),
-  totalDevices: document.querySelector("#total-devices"),
+  totalProducts: document.querySelector("#total-products"),
   totalCategories: document.querySelector("#total-categories"),
   totalFiles: document.querySelector("#total-files"),
   resultCaption: document.querySelector("#result-caption"),
   processingDetails: document.querySelector("#processing-details"),
   detailsContent: document.querySelector("#details-content"),
-  downloadButton: document.querySelector("#download-button"),
+  csvDownloadButton: document.querySelector("#csv-download-button"),
+  excelDownloadButton: document.querySelector("#excel-download-button"),
 };
 
 let selectedFiles = [];
@@ -121,7 +123,7 @@ elements.processButton.addEventListener("click", async () => {
   try {
     latestResult = await summarizeFiles(selectedFiles);
     if (!latestResult.summary.length) {
-      throw new Error("A fájlokban nem találtam besorolható mobilkészüléket.");
+      throw new Error("A fájlokban nem találtam besorolható terméket.");
     }
     renderResults(latestResult, elements);
     elements.results.hidden = false;
@@ -134,7 +136,7 @@ elements.processButton.addEventListener("click", async () => {
   }
 });
 
-elements.downloadButton.addEventListener("click", () => {
+elements.csvDownloadButton.addEventListener("click", () => {
   if (!latestResult) return;
   const blob = new Blob([createCsv(latestResult.summary)], { type: "text/csv;charset=utf-8" });
   const url = URL.createObjectURL(blob);
@@ -143,4 +145,19 @@ elements.downloadButton.addEventListener("click", () => {
   link.download = `mke-osszesites-${new Date().toISOString().slice(0, 10)}.csv`;
   link.click();
   URL.revokeObjectURL(url);
+});
+
+elements.excelDownloadButton.addEventListener("click", async () => {
+  if (!latestResult) return;
+  setError();
+  elements.excelDownloadButton.disabled = true;
+  elements.excelDownloadButton.textContent = "Excel készítése…";
+  try {
+    await downloadExcel(latestResult.summary);
+  } catch (error) {
+    setError(error instanceof Error ? error.message : "Az Excel-fájl elkészítése nem sikerült.");
+  } finally {
+    elements.excelDownloadButton.disabled = false;
+    elements.excelDownloadButton.textContent = "Excel letöltése";
+  }
 });

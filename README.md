@@ -1,15 +1,16 @@
 # MKE készülékösszesítő
 
-Nyilvános, böngészőben futó webalkalmazás több Excel-rendelés mobilkészülékeinek összesítésére.
+Nyilvános, böngészőben futó webalkalmazás több Excel-rendelés termékeinek összesítésére.
 
 ## Mit csinál?
 
 - egyszerre több `.xlsx` fájlt olvas be;
-- a `Product Name` és `Required Count` oszlopokat automatikusan felismeri;
+- minden munkalapon automatikusan felismeri a `Product Name` és `Required Count` oszlopokat;
 - az Apple iPhone készülékeket modellenként összesíti;
 - a Samsung készülékeket S, J, A és XCover szériára bontja;
 - a Huawei készülékeket egy, a Xiaomi/Redmi/POCO készülékeket egy másik csoportba rendezi;
-- az eredmény CSV-ként letölthető;
+- a tableteket, viselhető eszközöket, konzolokat, audiótermékeket és tartozékokat is összesíti;
+- az eredmény formázott Excelként vagy CSV-ként letölthető;
 - a feltöltött fájlokat nem küldi szerverre, a feldolgozás helyben, a böngészőben történik.
 
 ## Helyi futtatás

@@ -1,4 +1,4 @@
-import { classifyDevice, normalizeText } from "./device-classifier.js";
+import { canonicalizeProductName, normalizeText } from "./device-classifier.js";
 
 const PRODUCT_HEADERS = ["product name", "termék neve", "termek neve", "készülék", "keszulek", "model", "modell"];
 const COUNT_HEADERS = ["required count", "quantity", "qty", "darabszám", "darabszam", "mennyiség", "mennyiseg"];
@@ -28,11 +28,6 @@ function findHeader(rows) {
   return null;
 }
 
-function isMobileGroup(value) {
-  const group = normalizeHeader(value);
-  return !group || /\b(mobile|mobiles|phone|phones|telefon|okostelefon)\b/.test(group);
-}
-
 function parseCount(value) {
   if (typeof value === "number" && Number.isFinite(value)) return Math.max(0, value);
   const parsed = Number.parseFloat(String(value).replace(",", "."));
@@ -51,9 +46,8 @@ function readSheet(rows, fileName, sheetName) {
     const row = rows[index];
     const productName = normalizeText(row[header.productIndex]);
     if (!productName) continue;
-    if (header.groupIndex >= 0 && !isMobileGroup(row[header.groupIndex])) continue;
 
-    const category = classifyDevice(productName);
+    const category = canonicalizeProductName(productName);
     if (!category) {
       ignoredRows += 1;
       continue;
@@ -63,6 +57,7 @@ function readSheet(rows, fileName, sheetName) {
       category,
       count: header.countIndex >= 0 ? parseCount(row[header.countIndex]) : 1,
       productName,
+      itemGroup: header.groupIndex >= 0 ? normalizeText(row[header.groupIndex]) : "",
       fileName,
       sheetName,
     });
@@ -102,7 +97,7 @@ export function combineFileResults(fileResults) {
   return {
     summary,
     fileResults,
-    totalDevices: summary.reduce((total, item) => total + item.count, 0),
+    totalProducts: summary.reduce((total, item) => total + item.count, 0),
     ignoredRows: fileResults.reduce((total, item) => total + item.ignoredRows, 0),
   };
 }

@@ -29,8 +29,8 @@
           <h1 id="page-title">Excelből tiszta,<br /><em>átlátható készlet.</em></h1>
           <p class="hero-copy">
             Tölts fel egyszerre több rendelési Excel-fájlt. Az MKE felismeri a
-            mobilokat, összevonja a darabszámokat, és márkánként vagy
-            készülékcsaládonként rendszerezi őket.
+            minden munkalap termékeit, összevonja a darabszámokat, és
+            márkánként vagy termékcsaládonként rendszerezi őket.
           </p>
         </section>
 
@@ -86,15 +86,20 @@
                 <p class="section-kicker">Elkészült</p>
                 <h2>Összesített készlet</h2>
               </div>
-              <button id="download-button" class="secondary-button" type="button">
-                CSV letöltése
-              </button>
+              <div class="download-actions">
+                <button id="csv-download-button" class="secondary-button" type="button">
+                  CSV letöltése
+                </button>
+                <button id="excel-download-button" class="secondary-button secondary-button-accent" type="button">
+                  Excel letöltése
+                </button>
+              </div>
             </div>
 
             <div class="metrics" aria-label="Összesítés fő adatai">
               <article class="metric-card metric-card-accent">
-                <span>Összes készülék</span>
-                <strong id="total-devices">0</strong>
+                <span>Összes termék</span>
+                <strong id="total-products">0</strong>
               </article>
               <article class="metric-card">
                 <span>Kategória</span>
@@ -108,7 +113,7 @@
 
             <div class="table-card">
               <div class="table-title-row">
-                <h3>Készülékek kategóriánként</h3>
+                <h3>Termékek kategóriánként</h3>
                 <span id="result-caption"></span>
               </div>
               <div class="table-scroll">
@@ -152,6 +157,11 @@
               <span class="rule-number">03</span>
               <h3>Huawei & Xiaomi</h3>
               <p>Márkánként egyben; a Redmi és POCO modellek a Xiaomihoz kerülnek.</p>
+            </article>
+            <article>
+              <span class="rule-number">04</span>
+              <h3>Minden munkalap</h3>
+              <p>A tabletek, viselhető eszközök, konzolok, audiótermékek és tartozékok is bekerülnek.</p>
             </article>
           </div>
         </section>
